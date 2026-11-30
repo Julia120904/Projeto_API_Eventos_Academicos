@@ -308,3 +308,43 @@ def test_participante_consulta_propria_inscricao(ambiente):
 def test_eventos_publicos_sem_token(ambiente):
     resposta = ambiente["client"].get("/api/v1/eventos")
     assert resposta.status_code == 200
+def test_categoria_duplicada(ambiente):
+    client = ambiente["client"]
+    token = obter_token(client, "admin_teste@email.com")
+    headers = cabecalho(token)
+
+    categoria = {
+        "name": "Categoria Duplicada Teste",
+        "description": "Teste de duplicidade",
+    }
+
+    primeira = client.post("/api/v1/categorias", json=categoria, headers=headers)
+    segunda = client.post("/api/v1/categorias", json=categoria, headers=headers)
+
+    assert primeira.status_code == 201
+    assert segunda.status_code in [400, 409]
+def test_me_com_token_retorna_200(ambiente):
+    client = ambiente["client"]
+    token = obter_token(client, "admin_teste@email.com")
+
+    resposta = client.get(
+        "/api/v1/auth/me",
+        headers=cabecalho(token),
+    )
+
+    assert resposta.status_code == 200
+def test_me_com_token_invalido_retorna_401(ambiente):
+    client = ambiente["client"]
+
+    resposta = client.get(
+        "/api/v1/auth/me",
+        headers={"Authorization": "Bearer token_invalido"},
+    )
+
+    assert resposta.status_code == 401
+def test_lista_categorias_publica(ambiente):
+    client = ambiente["client"]
+
+    resposta = client.get("/api/v1/categorias")
+
+    assert resposta.status_code == 200

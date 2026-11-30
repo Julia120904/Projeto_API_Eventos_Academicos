@@ -56,7 +56,6 @@ class CategoryOut(CategoryBase):
     id: int
     model_config = ConfigDict(from_attributes=True)
 
-
 class EventBase(BaseModel):
     title: str = Field(min_length=3, max_length=150)
     description: str | None = None
@@ -74,8 +73,6 @@ class EventCreate(EventBase):
 class EventOut(EventBase):
     id: int
     model_config = ConfigDict(from_attributes=True)
-
-
 class RegistrationCreate(BaseModel):
     participant_id: int = Field(gt=0)
     event_id: int = Field(gt=0)

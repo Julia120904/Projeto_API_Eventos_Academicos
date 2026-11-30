@@ -160,3 +160,14 @@ As consultas públicas de eventos e categorias foram mantidas para preservar a d
 - O token JWT expira após o período configurado em `ACCESS_TOKEN_EXPIRE_MINUTES` (padrão: 30 minutos).
 - A chave JWT deve ficar somente no `.env`, que está listado no `.gitignore`.
 - Usuários que já existiam no banco antes desta atualização não possuem senha automaticamente. Defina uma senha para eles pelo CRUD administrativo (`PUT /api/v1/usuarios/{id}`) ou cadastre uma nova conta de participante.
+## Testes automatizados
+
+O projeto possui 15 testes automatizados utilizando pytest e TestClient, validando autenticação, permissões, respostas dos endpoints e regras de acesso.
+
+Para executar os testes:
+
+```bash
+python -m pytest -v
+```
+
+Os testes contemplam cenários de sucesso e falha, incluindo autenticação válida, credenciais incorretas, acesso sem token, permissões por perfil e operações nos endpoints.

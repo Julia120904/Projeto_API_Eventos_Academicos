@@ -4,6 +4,7 @@ from app.core.config import settings
 
 app = FastAPI(
     title=settings.app_name,
+    summary="API para gerenciamento de eventos acadêmicos.",
     version="2.0.0",
     description=(
         "API de gerenciamento de eventos acadêmicos com CRUDs, autenticação JWT, "
