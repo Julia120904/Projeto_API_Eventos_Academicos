@@ -171,3 +171,43 @@ python -m pytest -v
 ```
 
 Os testes contemplam cenários de sucesso e falha, incluindo autenticação válida, credenciais incorretas, acesso sem token, permissões por perfil e operações nos endpoints.
+9. Estrutura do projeto
+
+Projeto_API_Eventos_Academicos/
+├── app/
+│   ├── api/
+│   │   └── v1/
+│   │       ├── routers/
+│   │       ├── api.py
+│   │       └── dependencies.py
+│   ├── core/
+│   │   ├── config.py
+│   │   └── security.py
+│   ├── database/
+│   ├── models/
+│   ├── schemas/
+│   ├── main.py
+│   └── seed_admin.py
+├── alembic/
+├── tests/
+├── .env.example
+├── .gitignore
+├── docker-compose.yml
+├── requirements.txt
+└── README.md
+
+10. Publicação
+
+A API está publicada na plataforma Render, com acesso por HTTPS.
+
+API: https://api-eventos-academicos.onrender.com
+
+Documentação Swagger: https://api-eventos-academicos.onrender.com/docs
+
+A aplicação utiliza migrações do Alembic para preparar a estrutura do banco de dados no ambiente de produção.
+
+11. Versão
+
+Versão atual: 2.0.0
+
+Esta versão reúne as funcionalidades da Primeira Unidade e as melhorias implementadas na Segunda Unidade, incluindo autenticação JWT, controle de permissões, segurança de senhas e persistência de dados.
